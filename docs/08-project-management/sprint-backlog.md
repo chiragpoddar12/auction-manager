@@ -20,11 +20,11 @@
 
 ## 3. Sprint tasks
 
-| Task ID | Description | Parent Story | Status |
-|---|---|---|---|
-| TASK-001 | Review existing Spring Boot project | US-001 | Not Started |
-| TASK-002 | Establish Java package structure | US-001 | Not Started |
-| TASK-003 | Configure PostgreSQL locally | US-002 | Not Started |
+| Task ID | Description | Parent Story | Status      |
+|---|---|---|-------------|
+| TASK-001 | Review existing Spring Boot project | US-001 | Done        |
+| TASK-002 | Establish Java package structure | US-001 | Done        |
+| TASK-003 | Configure PostgreSQL locally | US-002 | Done        |
 | TASK-004 | Configure Flyway migrations | US-002 | Not Started |
 | TASK-005 | Implement health and readiness endpoints | US-003 | Not Started |
 | TASK-006 | Configure structured logging | US-003 | Not Started |

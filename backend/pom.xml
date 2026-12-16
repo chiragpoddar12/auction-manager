@@ -12,7 +12,7 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>com.codewithcp12.auction-manager</groupId>
+	<groupId>com.codewithcp12.auctionmanager</groupId>
 	<artifactId>backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
