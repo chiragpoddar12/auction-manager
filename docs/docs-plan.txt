@@ -1,0 +1,58 @@
+docs/
+│
+├── 01-product/
+│   ├── product-vision.md
+│   ├── product-requirements.md
+│   ├── user-stories.md
+│   └── functional-workflows.md
+│
+├── 02-domain/
+│   ├── domain-overview.md
+│   ├── business-rules.md
+│   ├── domain-model.md
+│   ├── database-design.md
+│   └── er-diagram.md
+│
+├── 03-architecture/
+│   ├── system-architecture.md
+│   ├── component-architecture.md
+│   ├── deployment-architecture.md
+│   ├── data-flow.md
+│   └── decisions/
+│       ├── ADR-001-modular-backend.md
+│       ├── ADR-002-ai-orchestration.md
+│       ├── ADR-003-mcp-integration.md
+│       └── ...
+│
+├── 04-api/
+│   ├── api-design-guidelines.md
+│   ├── openapi.yaml
+│   └── mcp-tool-specification.md
+│
+├── 05-ai-engineering/
+│   ├── agent-architecture.md
+│   ├── context-management.md
+│   ├── prompt-engineering.md
+│   ├── agent-memory.md
+│   ├── guardrails.md
+│   └── evaluation-strategy.md
+│
+├── 06-security-governance/
+│   ├── security-architecture.md
+│   ├── threat-model.md
+│   ├── authorization-model.md
+│   ├── data-privacy.md
+│   └── ai-governance.md
+│
+├── 07-quality-observability/
+│   ├── testing-strategy.md
+│   ├── observability.md
+│   ├── monitoring-alerts.md
+│   └── performance-requirements.md
+│
+└── 08-delivery/
+    ├── development-setup.md
+    ├── ci-cd.md
+    ├── infrastructure.md
+    ├── deployment-guide.md
+    └── implementation-roadmap.md
