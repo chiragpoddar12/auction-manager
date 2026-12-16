@@ -1,4 +1,4 @@
-package com.codewithcp12.auction_manager.backend;
+package com.codewithcp12.auctionmanager.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
