@@ -1,3 +1,17 @@
 spring:
   application:
     name: auction-manager-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auction_manager?currentSchema=auction_manager
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    default-schema: public
+    schemas:
+      - public
+      - auction_manager
