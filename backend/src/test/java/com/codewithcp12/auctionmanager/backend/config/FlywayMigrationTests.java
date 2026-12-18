@@ -1,21 +1,29 @@
+
 package com.codewithcp12.auctionmanager.backend.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+
 import java.time.LocalDate;
 import java.util.UUID;
 
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 @Testcontainers
 class FlywayMigrationTests {
 
@@ -35,6 +43,11 @@ class FlywayMigrationTests {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    // Database and Flyway tests
 
     @Test
     void shouldCreateApplicationSchema() {
@@ -71,7 +84,6 @@ class FlywayMigrationTests {
 
     @Test
     void shouldRecordFlywayMigrations() {
-
         Integer migrationCount = jdbcTemplate.queryForObject(
                 """
                 SELECT COUNT(*)
@@ -85,10 +97,8 @@ class FlywayMigrationTests {
         assertThat(migrationCount).isEqualTo(2);
     }
 
-
     @Test
     void shouldGenerateUuidWhenCompetitionIsCreated() {
-
         UUID generatedId = jdbcTemplate.queryForObject(
                 """
                 INSERT INTO auction_manager.competitions (name)
@@ -103,7 +113,6 @@ class FlywayMigrationTests {
 
     @Test
     void shouldRejectInvalidCompetitionDates() {
-
         assertThatThrownBy(() ->
                 jdbcTemplate.update(
                         """
@@ -118,4 +127,26 @@ class FlywayMigrationTests {
         ).hasMessageContaining("chk_competitions_dates");
     }
 
+    // Actuator health endpoint tests
+
+    @Test
+    void shouldReturnHealthyApplicationStatus() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void shouldReturnHealthyLivenessStatus() throws Exception {
+        mockMvc.perform(get("/actuator/health/liveness"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void shouldReturnHealthyReadinessStatus() throws Exception {
+        mockMvc.perform(get("/actuator/health/readiness"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
 }

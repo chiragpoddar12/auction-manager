@@ -15,3 +15,18 @@ spring:
     schemas:
       - public
       - auction_manager
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db
+      show-details: never
+      probes:
+        enabled: true
