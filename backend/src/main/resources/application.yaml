@@ -30,3 +30,12 @@ management:
       show-details: never
       probes:
         enabled: true
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+  level:
+    root: INFO
+    com.codewithcp12.auctionmanager.backend: INFO

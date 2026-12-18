@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.slf4j.MDC;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -21,6 +22,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -148,5 +150,68 @@ class FlywayMigrationTests {
         mockMvc.perform(get("/actuator/health/readiness"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void shouldGenerateCorrelationIdWhenRequestDoesNotContainOne()
+            throws Exception {
+
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(header().exists("X-Correlation-ID"))
+                .andExpect(header().string(
+                        "X-Correlation-ID",
+                        org.hamcrest.Matchers.matchesPattern(
+                                "^[0-9a-fA-F-]{36}$"
+                        )
+                ));
+    }
+
+    @Test
+    void shouldPreserveValidIncomingCorrelationId()
+            throws Exception {
+
+        String correlationId = "123e4567-e89b-12d3-a456-426614174000";
+
+        mockMvc.perform(
+                        get("/actuator/health")
+                                .header("X-Correlation-ID", correlationId)
+                )
+                .andExpect(status().isOk())
+                .andExpect(header().string(
+                        "X-Correlation-ID",
+                        correlationId
+                ));
+    }
+
+    @Test
+    void shouldGenerateNewCorrelationIdWhenIncomingIdIsInvalid()
+            throws Exception {
+
+        String invalidId = "invalid-correlation-id";
+
+        mockMvc.perform(
+                        get("/actuator/health")
+                                .header("X-Correlation-ID", invalidId)
+                )
+                .andExpect(status().isOk())
+                .andExpect(header().exists("X-Correlation-ID"))
+                .andExpect(header().string(
+                        "X-Correlation-ID",
+                        org.hamcrest.Matchers.not(invalidId)
+                ));
+    }
+
+    @Test
+    void shouldClearCorrelationIdAfterRequestCompletes() throws Exception {
+
+        mockMvc.perform(get("/actuator/health")
+                        .header(
+                                "X-Correlation-ID",
+                                "123e4567-e89b-12d3-a456-426614174000"
+                        ))
+                .andExpect(status().isOk());
+
+        assertThat(MDC.get("correlationId")).isNull();
     }
 }

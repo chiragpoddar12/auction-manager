@@ -1,0 +1,3 @@
+logging:
+  level:
+    com.codewithcp12.auctionmanager.backend: DEBUG
